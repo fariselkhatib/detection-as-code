@@ -140,6 +140,23 @@ DeviceProcessEvents
 | where ((FolderPath endswith "\\rclone.exe" or ProcessVersionInfoOriginalFileName =~ "rclone.exe" or ProcessVersionInfoFileDescription =~ "Rsync for cloud storage") and (ProcessCommandLine contains " copy " or ProcessCommandLine contains " sync " or ProcessCommandLine contains " move ")) and (not(ProcessCommandLine contains " --dry-run"))
 ```
 
+## Run Key Added With reg.exe Pointing at a Script Host or User-Writable Folder
+
+Source: [`rules/windows/process_creation/proc_creation_win_reg_run_key_persistence.yml`](../rules/windows/process_creation/proc_creation_win_reg_run_key_persistence.yml)
+
+**Splunk**
+
+```spl
+Image="*\\reg.exe" OR OriginalFileName="reg.exe" CommandLine="* add *" CommandLine="*\\CurrentVersion\\Run*" CommandLine IN ("*\\AppData\\*", "*\\Temp\\*", "*\\ProgramData\\*", "*\\Users\\Public\\*", "*%TEMP%*", "*%APPDATA%*", "*powershell*", "*mshta*", "*rundll32*", "*wscript*", "*cscript*")
+```
+
+**Microsoft Defender XDR (KQL)**
+
+```kql
+DeviceProcessEvents
+| where (FolderPath endswith "\\reg.exe" or ProcessVersionInfoOriginalFileName =~ "reg.exe") and (ProcessCommandLine contains " add " and ProcessCommandLine contains "\\CurrentVersion\\Run") and (ProcessCommandLine contains "\\AppData\\" or ProcessCommandLine contains "\\Temp\\" or ProcessCommandLine contains "\\ProgramData\\" or ProcessCommandLine contains "\\Users\\Public\\" or ProcessCommandLine contains "%TEMP%" or ProcessCommandLine contains "%APPDATA%" or ProcessCommandLine contains "powershell" or ProcessCommandLine contains "mshta" or ProcessCommandLine contains "rundll32" or ProcessCommandLine contains "wscript" or ProcessCommandLine contains "cscript")
+```
+
 ## Scheduled Task Created to Run From a User-Writable Folder
 
 Source: [`rules/windows/process_creation/proc_creation_win_schtasks_user_writable_path.yml`](../rules/windows/process_creation/proc_creation_win_schtasks_user_writable_path.yml)
