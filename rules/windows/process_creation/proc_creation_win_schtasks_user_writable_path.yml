@@ -1,0 +1,37 @@
+title: Scheduled Task Created to Run From a User-Writable Folder
+id: 79294c70-e3cc-4d3a-a71b-a5c2cb254ab9
+status: test
+description: |
+  schtasks /create with a task action (/tr) pointing into AppData, Temp, ProgramData or
+  Users\Public. Real software installs to Program Files; malware and hands-on-keyboard
+  persistence usually drop somewhere any user can write.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: Faris Elkhatib
+date: 2026-12-19
+tags:
+  - attack.persistence
+  - attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\schtasks.exe'
+    - OriginalFileName: 'schtasks.exe'
+  selection_create:
+    CommandLine|contains|all:
+      - '/create'
+      - '/tr'
+  selection_path:
+    CommandLine|contains:
+      - '\AppData\'
+      - '\Temp\'
+      - '\ProgramData\'
+      - '\Users\Public\'
+      - '%TEMP%'
+      - '%APPDATA%'
+  condition: all of selection_*
+falsepositives:
+  - Per-user apps that install under AppData (Teams, Zoom, some updaters). Check the binary's signer and filter the known ones.
+level: medium

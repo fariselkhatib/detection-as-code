@@ -14,6 +14,7 @@ The rules cover what I keep seeing between initial access and ransomware going o
 | [LSASS dump via comsvcs](rules/windows/process_creation/proc_creation_win_lsass_dump_comsvcs.yml) | critical | T1003.001 |
 | [Office spawning encoded PowerShell](rules/windows/process_creation/proc_creation_win_office_spawns_encoded_powershell.yml) | high | T1059.001, T1566.001 |
 | [Domain Admins lookup with net](rules/windows/process_creation/proc_creation_win_domain_admin_group_enum.yml) | low | T1069.002 |
+| [scheduled task running from AppData/Temp](rules/windows/process_creation/proc_creation_win_schtasks_user_writable_path.yml) | medium | T1053.005 |
 | [Security log cleared (1102)](rules/windows/builtin/win_security_audit_log_cleared.yml) | high | T1070.001 |
 | [PsExec service install (7045)](rules/windows/builtin/win_system_psexec_service_install.yml) | medium | T1569.002 |
 | [CloudTrail / GuardDuty disabled](rules/cloud/aws/aws_cloudtrail_logging_disabled.yml) | high | T1562.008 |

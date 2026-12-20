@@ -140,6 +140,23 @@ DeviceProcessEvents
 | where ((FolderPath endswith "\\rclone.exe" or ProcessVersionInfoOriginalFileName =~ "rclone.exe" or ProcessVersionInfoFileDescription =~ "Rsync for cloud storage") and (ProcessCommandLine contains " copy " or ProcessCommandLine contains " sync " or ProcessCommandLine contains " move ")) and (not(ProcessCommandLine contains " --dry-run"))
 ```
 
+## Scheduled Task Created to Run From a User-Writable Folder
+
+Source: [`rules/windows/process_creation/proc_creation_win_schtasks_user_writable_path.yml`](../rules/windows/process_creation/proc_creation_win_schtasks_user_writable_path.yml)
+
+**Splunk**
+
+```spl
+Image="*\\schtasks.exe" OR OriginalFileName="schtasks.exe" CommandLine="*/create*" CommandLine="*/tr*" CommandLine IN ("*\\AppData\\*", "*\\Temp\\*", "*\\ProgramData\\*", "*\\Users\\Public\\*", "*%TEMP%*", "*%APPDATA%*")
+```
+
+**Microsoft Defender XDR (KQL)**
+
+```kql
+DeviceProcessEvents
+| where (FolderPath endswith "\\schtasks.exe" or ProcessVersionInfoOriginalFileName =~ "schtasks.exe") and (ProcessCommandLine contains "/create" and ProcessCommandLine contains "/tr") and (ProcessCommandLine contains "\\AppData\\" or ProcessCommandLine contains "\\Temp\\" or ProcessCommandLine contains "\\ProgramData\\" or ProcessCommandLine contains "\\Users\\Public\\" or ProcessCommandLine contains "%TEMP%" or ProcessCommandLine contains "%APPDATA%")
+```
+
 ## Volume Shadow Copy Deletion or Resize
 
 Source: [`rules/windows/process_creation/proc_creation_win_shadow_copy_deletion.yml`](../rules/windows/process_creation/proc_creation_win_shadow_copy_deletion.yml)

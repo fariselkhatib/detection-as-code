@@ -1,0 +1,37 @@
+{
+  "tp": [
+    {
+      "Image": "C:\\Windows\\System32\\schtasks.exe",
+      "CommandLine": "schtasks /create /sc minute /mo 15 /tn \"OneDrive Sync\" /tr \"C:\\Users\\jdoe\\AppData\\Roaming\\odsync.exe\" /f",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    },
+    {
+      "Image": "C:\\Windows\\System32\\schtasks.exe",
+      "CommandLine": "schtasks /create /ru SYSTEM /sc onstart /tn Updater /tr \"powershell -w hidden -f C:\\ProgramData\\u.ps1\"",
+      "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "Image": "C:\\Users\\Public\\st.exe",
+      "OriginalFileName": "schtasks.exe",
+      "CommandLine": "st.exe /create /sc daily /tn x /tr %TEMP%\\a.exe",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    }
+  ],
+  "fp": [
+    {
+      "Image": "C:\\Windows\\System32\\schtasks.exe",
+      "CommandLine": "schtasks /create /sc daily /tn \"GoogleUpdateTaskMachineUA\" /tr \"C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe /ua\"",
+      "ParentImage": "C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe"
+    },
+    {
+      "Image": "C:\\Windows\\System32\\schtasks.exe",
+      "CommandLine": "schtasks /query /tn \\Microsoft\\Windows\\Temp\\Cleanup",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    },
+    {
+      "Image": "C:\\Windows\\System32\\schtasks.exe",
+      "CommandLine": "schtasks /delete /tn Updater /f",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    }
+  ]
+}
