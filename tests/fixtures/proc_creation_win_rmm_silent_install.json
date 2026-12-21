@@ -1,0 +1,37 @@
+{
+  "tp": [
+    {
+      "Image": "C:\\Users\\Public\\AnyDesk.exe",
+      "CommandLine": "AnyDesk.exe --install C:\\ProgramData\\AnyDesk --start-with-win --silent",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    },
+    {
+      "Image": "C:\\ProgramData\\svchost32.exe",
+      "OriginalFileName": "AnyDesk.exe",
+      "CommandLine": "svchost32.exe --install C:\\ProgramData\\ad --silent",
+      "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "Image": "C:\\Windows\\System32\\msiexec.exe",
+      "CommandLine": "msiexec /i C:\\Windows\\Temp\\ScreenConnect.ClientSetup.msi /qn",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    }
+  ],
+  "fp": [
+    {
+      "Image": "C:\\Program Files (x86)\\AnyDesk\\AnyDesk.exe",
+      "CommandLine": "\"C:\\Program Files (x86)\\AnyDesk\\AnyDesk.exe\" --control",
+      "ParentImage": "C:\\Windows\\explorer.exe"
+    },
+    {
+      "Image": "C:\\Users\\jdoe\\Downloads\\ScreenConnect.ClientSetup.exe",
+      "CommandLine": "\"C:\\Users\\jdoe\\Downloads\\ScreenConnect.ClientSetup.exe\"",
+      "ParentImage": "C:\\Windows\\explorer.exe"
+    },
+    {
+      "Image": "C:\\Windows\\System32\\msiexec.exe",
+      "CommandLine": "msiexec /i C:\\Installers\\7zip.msi /qn",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    }
+  ]
+}

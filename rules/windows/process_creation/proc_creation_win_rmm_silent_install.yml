@@ -1,0 +1,43 @@
+title: Silent Install of AnyDesk or ScreenConnect From the Command Line
+id: e3c62504-1a6f-4fcc-abe4-e77342814a8b
+status: test
+description: |
+  AnyDesk installed with --install and --silent, or a ScreenConnect client installed with a
+  quiet flag. Ransomware crews do this right after getting in so they have a second way back
+  that looks like normal IT software. Your own IT team should be using a known installer from
+  a known path, so anything outside that is worth a look.
+references:
+  - https://attack.mitre.org/techniques/T1219/
+author: Faris Elkhatib
+date: 2026-12-21
+tags:
+  - attack.command-and-control
+  - attack.t1219
+  - attack.persistence
+  - attack.t1543.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_anydesk_img:
+    - Image|endswith: '\anydesk.exe'
+    - OriginalFileName: 'AnyDesk.exe'
+    - Description: 'AnyDesk'
+  selection_anydesk_cmd:
+    CommandLine|contains|all:
+      - '--install'
+      - '--silent'
+  selection_screenconnect:
+    CommandLine|contains:
+      - 'ScreenConnect.ClientSetup'
+      - 'ConnectWiseControl.ClientSetup'
+  selection_quiet:
+    CommandLine|contains:
+      - '/qn'
+      - '/quiet'
+      - '/silent'
+      - '/passive'
+  condition: (selection_anydesk_img and selection_anydesk_cmd) or (selection_screenconnect and selection_quiet)
+falsepositives:
+  - IT deploying these tools on purpose. Filter by the parent process of your software deployment tool (SCCM, Intune) or the install path you use.
+level: high

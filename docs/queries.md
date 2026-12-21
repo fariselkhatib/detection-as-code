@@ -157,6 +157,23 @@ DeviceProcessEvents
 | where (FolderPath endswith "\\reg.exe" or ProcessVersionInfoOriginalFileName =~ "reg.exe") and (ProcessCommandLine contains " add " and ProcessCommandLine contains "\\CurrentVersion\\Run") and (ProcessCommandLine contains "\\AppData\\" or ProcessCommandLine contains "\\Temp\\" or ProcessCommandLine contains "\\ProgramData\\" or ProcessCommandLine contains "\\Users\\Public\\" or ProcessCommandLine contains "%TEMP%" or ProcessCommandLine contains "%APPDATA%" or ProcessCommandLine contains "powershell" or ProcessCommandLine contains "mshta" or ProcessCommandLine contains "rundll32" or ProcessCommandLine contains "wscript" or ProcessCommandLine contains "cscript")
 ```
 
+## Silent Install of AnyDesk or ScreenConnect From the Command Line
+
+Source: [`rules/windows/process_creation/proc_creation_win_rmm_silent_install.yml`](../rules/windows/process_creation/proc_creation_win_rmm_silent_install.yml)
+
+**Splunk**
+
+```spl
+(Image="*\\anydesk.exe" OR OriginalFileName="AnyDesk.exe" OR Description="AnyDesk" CommandLine="*--install*" CommandLine="*--silent*") OR (CommandLine IN ("*ScreenConnect.ClientSetup*", "*ConnectWiseControl.ClientSetup*") CommandLine IN ("*/qn*", "*/quiet*", "*/silent*", "*/passive*"))
+```
+
+**Microsoft Defender XDR (KQL)**
+
+```kql
+DeviceProcessEvents
+| where ((FolderPath endswith "\\anydesk.exe" or ProcessVersionInfoOriginalFileName =~ "AnyDesk.exe" or ProcessVersionInfoFileDescription =~ "AnyDesk") and (ProcessCommandLine contains "--install" and ProcessCommandLine contains "--silent")) or ((ProcessCommandLine contains "ScreenConnect.ClientSetup" or ProcessCommandLine contains "ConnectWiseControl.ClientSetup") and (ProcessCommandLine contains "/qn" or ProcessCommandLine contains "/quiet" or ProcessCommandLine contains "/silent" or ProcessCommandLine contains "/passive"))
+```
+
 ## Scheduled Task Created to Run From a User-Writable Folder
 
 Source: [`rules/windows/process_creation/proc_creation_win_schtasks_user_writable_path.yml`](../rules/windows/process_creation/proc_creation_win_schtasks_user_writable_path.yml)

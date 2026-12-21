@@ -16,6 +16,7 @@ The rules cover what I keep seeing between initial access and ransomware going o
 | [Domain Admins lookup with net](rules/windows/process_creation/proc_creation_win_domain_admin_group_enum.yml) | low | T1069.002 |
 | [scheduled task running from AppData/Temp](rules/windows/process_creation/proc_creation_win_schtasks_user_writable_path.yml) | medium | T1053.005 |
 | [Run key added with reg.exe](rules/windows/process_creation/proc_creation_win_reg_run_key_persistence.yml) | medium | T1547.001 |
+| [silent AnyDesk / ScreenConnect install](rules/windows/process_creation/proc_creation_win_rmm_silent_install.yml) | high | T1219 |
 | [Security log cleared (1102)](rules/windows/builtin/win_security_audit_log_cleared.yml) | high | T1070.001 |
 | [PsExec service install (7045)](rules/windows/builtin/win_system_psexec_service_install.yml) | medium | T1569.002 |
 | [CloudTrail / GuardDuty disabled](rules/cloud/aws/aws_cloudtrail_logging_disabled.yml) | high | T1562.008 |
