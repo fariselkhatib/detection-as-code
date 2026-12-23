@@ -207,3 +207,20 @@ Source: [`rules/windows/process_creation/proc_creation_win_shadow_copy_deletion.
 DeviceProcessEvents
 | where (FolderPath endswith "\\vssadmin.exe" and (ProcessCommandLine contains "delete shadows" or ProcessCommandLine contains "resize shadowstorage")) or (FolderPath endswith "\\wmic.exe" and (ProcessCommandLine contains "shadowcopy" and ProcessCommandLine contains "delete")) or (FolderPath endswith "\\wbadmin.exe" and ProcessCommandLine contains "delete catalog")
 ```
+
+## ngrok or cloudflared Tunnel Started
+
+Source: [`rules/windows/process_creation/proc_creation_win_tunnel_ngrok_cloudflared.yml`](../rules/windows/process_creation/proc_creation_win_tunnel_ngrok_cloudflared.yml)
+
+**Splunk**
+
+```spl
+(Image="*\\ngrok.exe" CommandLine IN ("* tcp *", "* http *", "* tls *", "* start *")) OR (Image="*\\cloudflared.exe" CommandLine="*tunnel*" CommandLine IN ("* run*", "*--url*", "*--token*")) OR CommandLine IN ("* tcp 3389*", "* tcp 22*", "*tunnel run --token*", "*tunnel --url*", "*--authtoken*")
+```
+
+**Microsoft Defender XDR (KQL)**
+
+```kql
+DeviceProcessEvents
+| where (FolderPath endswith "\\ngrok.exe" and (ProcessCommandLine contains " tcp " or ProcessCommandLine contains " http " or ProcessCommandLine contains " tls " or ProcessCommandLine contains " start ")) or (FolderPath endswith "\\cloudflared.exe" and ProcessCommandLine contains "tunnel" and (ProcessCommandLine contains " run" or ProcessCommandLine contains "--url" or ProcessCommandLine contains "--token")) or (ProcessCommandLine contains " tcp 3389" or ProcessCommandLine contains " tcp 22" or ProcessCommandLine contains "tunnel run --token" or ProcessCommandLine contains "tunnel --url" or ProcessCommandLine contains "--authtoken")
+```

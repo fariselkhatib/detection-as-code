@@ -57,8 +57,8 @@ def render() -> str:
         rel = rule.path.relative_to(ROOT).as_posix()
         lines.append(f"| [{rule.title}](../{rel}) | {rule.raw['level']} | {src} | {techs} |")
     lines += ["", "## What's next", "",
-              "Anything with a dash above has no rules yet. Persistence (scheduled tasks, Run keys, "
-              "services other than PsExec) and C2 (beaconing, tunnels) are what I'd add first.", ""]
+              "Anything with a dash above has no rules yet. Next on my list: services installed from "
+              "user-writable paths, and C2 beaconing.", ""]
     return "\n".join(lines)
 
 

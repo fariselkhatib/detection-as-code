@@ -1,0 +1,36 @@
+{
+  "tp": [
+    {
+      "Image": "C:\\Users\\Public\\ngrok.exe",
+      "CommandLine": "ngrok.exe tcp 3389",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    },
+    {
+      "Image": "C:\\ProgramData\\cloudflared.exe",
+      "CommandLine": "cloudflared.exe tunnel run --token eyJhIjoiZXhhbXBsZSJ9",
+      "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "Image": "C:\\Windows\\Temp\\svcupd.exe",
+      "CommandLine": "svcupd.exe tcp 3389 --authtoken 2abcEXAMPLE",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    }
+  ],
+  "fp": [
+    {
+      "Image": "C:\\Tools\\ngrok.exe",
+      "CommandLine": "ngrok.exe version",
+      "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+    },
+    {
+      "Image": "C:\\Program Files (x86)\\cloudflared\\cloudflared.exe",
+      "CommandLine": "cloudflared.exe update",
+      "ParentImage": "C:\\Windows\\System32\\services.exe"
+    },
+    {
+      "Image": "C:\\Windows\\System32\\mstsc.exe",
+      "CommandLine": "mstsc.exe /v:jumpbox.lab.example",
+      "ParentImage": "C:\\Windows\\explorer.exe"
+    }
+  ]
+}

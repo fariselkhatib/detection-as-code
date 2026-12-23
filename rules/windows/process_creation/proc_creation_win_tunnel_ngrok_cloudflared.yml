@@ -1,0 +1,48 @@
+title: ngrok or cloudflared Tunnel Started
+id: 940ef2d4-61f8-4a62-a9d0-82809709eaef
+status: test
+description: |
+  ngrok or cloudflared opening a tunnel. Attackers use these to reach RDP or SSH on a host
+  that isn't exposed to the internet, or to get a stable way out through the firewall.
+  The command-line selection also catches renamed copies, since they still need the same
+  arguments (tcp 3389, tunnel run --token, an authtoken).
+references:
+  - https://attack.mitre.org/techniques/T1572/
+author: Faris Elkhatib
+date: 2026-12-23
+tags:
+  - attack.command-and-control
+  - attack.t1572
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_ngrok_img:
+    Image|endswith: '\ngrok.exe'
+  selection_ngrok_cmd:
+    CommandLine|contains:
+      - ' tcp '
+      - ' http '
+      - ' tls '
+      - ' start '
+  selection_cf_img:
+    Image|endswith: '\cloudflared.exe'
+  selection_cf_tunnel:
+    CommandLine|contains: 'tunnel'
+  selection_cf_mode:
+    CommandLine|contains:
+      - ' run'
+      - '--url'
+      - '--token'
+  selection_renamed:
+    CommandLine|contains:
+      - ' tcp 3389'
+      - ' tcp 22'
+      - 'tunnel run --token'
+      - 'tunnel --url'
+      - '--authtoken'
+  condition: (selection_ngrok_img and selection_ngrok_cmd) or (selection_cf_img and selection_cf_tunnel and selection_cf_mode) or selection_renamed
+falsepositives:
+  - Developers exposing a local web app for testing. Should not happen on servers or most workstations; allow by user or host group.
+  - Approved Cloudflare Tunnel deployments. Filter on the known install path and service account.
+level: high
